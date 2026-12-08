@@ -4,329 +4,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#ff8fab">
-  <meta name="description" content="Distribuidora de Helados JyS - Catálogo mayorista y minorista">
+  <meta name="description" content="Distribuidora de Helados JyS - Estamos actualizando nuestra lista de precios.">
 
-  <title>Distribuidora de Helados JyS - Catálogo Mayorista y Minorista</title>
+  <title>Distribuidora de Helados JyS - Actualización</title>
 
-  <link rel="stylesheet" href="style.css?v=8">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    .order-help {
-      max-width: 760px;
-      margin: 14px auto 18px;
-      padding: 14px 16px;
-      background: #e6f9fb;
-      border: 1px solid #b8e9ef;
-      border-radius: 14px;
-      color: #31565b;
-      font-family: Poppins, sans-serif;
-    }
-
-    .order-help h2 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      color: #24545b;
-    }
-
-    .order-help ol {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding-left: 22px;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fff5f8, #ffe1e9);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+
+    .maintenance-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px 23px;
+      background: #fff;
+      border: 2px solid #ffe3eb;
+      border-radius: 27px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(255, 143, 171, .22);
+    }
+
+    .ice-cream {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      display: block;
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+    }
+
+    h1 {
+      color: #f76f96;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .divider {
+      width: 65px;
+      height: 4px;
+      margin: 20px auto;
+      border-radius: 10px;
+      background: #ff8fab;
+    }
+
+    h2 {
+      color: #d9577d;
+      font-size: 17px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .message {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .thanks {
+      display: block;
+      margin-top: 22px;
+      color: #f76f96;
       font-size: 13px;
-      line-height: 1.7;
+      font-weight: 700;
     }
 
-    .floating-cart-button {
-      display: none;
-    }
-
-    .floating-cart-button.cart-is-open {
-      display: none !important;
-    }
-
-    @media (max-width: 768px) {
-      .floating-cart-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        position: fixed;
-        z-index: 999;
-        left: 16px;
-        right: 16px;
-        bottom: max(14px, env(safe-area-inset-bottom));
-        min-height: 52px;
-        padding: 12px 18px;
-        border: 0;
-        border-radius: 999px;
-        background: #ff8fab;
-        color: #ffffff;
-        font-family: Poppins, sans-serif;
-        font-size: 15px;
-        font-weight: 700;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-        cursor: pointer;
-      }
-
-      body {
-        padding-bottom: 82px;
-      }
+    .decoration {
+      margin-top: 18px;
+      color: #ffb3c6;
+      font-size: 20px;
+      letter-spacing: 7px;
     }
   </style>
 </head>
 
 <body>
 
-  <!-- PANTALLA DE BIENVENIDA -->
-  <div id="intro-screen" class="intro-screen">
-    <div class="intro-content">
+  <main class="maintenance-card">
 
-      <video
-        class="intro-video"
-        id="welcomeVideo"
-        autoplay
-        muted
-        playsinline
-        preload="auto"
-      >
-        <source src="bienvenida.mp4" type="video/mp4">
-        Tu navegador no puede reproducir este video.
-      </video>
+    <div class="ice-cream">🍦</div>
 
-      <h2>¡Bienvenidos a Distribuidora de Helados JyS!</h2>
-      <p>Mayorista y Minorista 🍦</p>
+    <img
+      src="logo.png"
+      alt="Distribuidora de Helados JyS"
+      class="logo"
+    >
 
-      <button id="enterCatalog" class="enter-catalog-btn">
-        Ver catálogo 🛒
-      </button>
+    <h1>Distribuidora De Helados JyS</h1>
 
-    </div>
-  </div>
+    <div class="divider"></div>
 
-  <!-- CATÁLOGO -->
-  <div id="catalog-content" class="catalog-content">
+    <h2>¡Estamos actualizando nuestros precios!</h2>
 
-    <header class="header">
-      <div class="header-container">
+    <p class="message">
+      Estamos preparando nuestra nueva lista de precios.
+      En breve volveremos a estar disponibles con todos
+      nuestros productos actualizados.
+    </p>
 
-        <div class="logo-area">
-          <img src="logo.png" alt="Distribuidora de Helados JyS Logo" class="brand-logo">
-          <h1 class="brand-title">Distribuidora de Helados JyS</h1>
-          <span class="brand-subtitle">Mayorista y Minorista</span>
-        </div>
+    <span class="thanks">
+      ¡Muchas gracias por tu paciencia! 💗
+    </span>
 
-        <button class="cart-btn-header" id="openCart">
-          🛒 Carrito <span id="cartCount">(0)</span>
-        </button>
+    <div class="decoration">♡ 🍦 ♡</div>
 
-      </div>
-    </header>
+  </main>
 
-    <main class="main-container">
-
-      <section class="search-filter-section">
-
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Buscar helado o producto..."
-          class="search-input"
-        >
-
-        <div class="filters-container" id="filters"></div>
-
-      </section>
-
-      <!-- GUÍA PARA HACER EL PEDIDO -->
-      <section class="order-help">
-        <h2>🛒 ¿Cómo hacer tu pedido?</h2>
-        <ol>
-          <li>Elegí los productos que necesitás.</li>
-          <li>Tocá Agregar al carrito en cada producto.</li>
-          <li>Abrí Ver mi pedido para revisar lo que elegiste.</li>
-          <li>Completá tu dirección, elegí el pago y enviá el pedido por WhatsApp.</li>
-        </ol>
-      </section>
-
-      <!-- AVISO BALDES DE 10 LITROS -->
-      <a
-        href="https://wa.me/5492214949199?text=Hola%2C%20quer%C3%ADa%20consultar%20por%20los%20baldes%20de%2010%20litros."
-        target="_blank"
-        rel="noopener noreferrer"
-        style="
-          display: block;
-          max-width: 620px;
-          margin: 12px auto;
-          padding: 9px 12px;
-          background: #fff5f8;
-          border: 1px solid #ff8fab;
-          border-radius: 12px;
-          color: #d9577d;
-          text-align: center;
-          text-decoration: none;
-          font-family: Poppins, sans-serif;
-          font-size: 13px;
-          font-weight: 600;
-        "
-      >
-        🪣 ¿Buscás baldes de 10 litros? Consultanos por WhatsApp →
-      </a>
-
-      <!-- PRODUCTOS -->
-      <section class="products-grid" id="products"></section>
-
-    </main>
-
-    <!-- CARRITO -->
-    <div class="cart-sidebar" id="cartModal">
-
-      <div class="cart-header">
-        <h2>Tu Pedido</h2>
-        <button class="close-btn" id="closeCart">&times;</button>
-      </div>
-
-      <div class="cart-content">
-
-        <div id="cartItems" class="cart-items-list"></div>
-
-        <div class="cart-summary">
-
-          <div class="total-row">
-            <span>Total:</span>
-            <strong id="cartTotal">$0</strong>
-          </div>
-
-          <div
-            id="minAmountNotice"
-            class="min-amount-alert"
-            style="display:none;"
-          ></div>
-
-          <div class="checkout-form">
-
-            <label for="deliveryAddress">Dirección de entrega *</label>
-
-            <input
-              type="text"
-              id="deliveryAddress"
-              placeholder="Ej: Calle 60 #1234, Los Hornos"
-              required
-            >
-
-            <label for="paymentMethod">Forma de pago</label>
-
-            <select id="paymentMethod">
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
-              <option value="Mercado Pago">Mercado Pago</option>
-            </select>
-
-            <label for="orderNotes">Aclaraciones o notas (Opcional)</label>
-
-            <textarea
-              id="orderNotes"
-              placeholder="Ej: Timbre 2B..."
-            ></textarea>
-
-          </div>
-
-          <button id="whatsappBtn" class="whatsapp-btn">
-            Enviar pedido por WhatsApp
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- BOTÓN FIJO DEL CARRITO -->
-  <button
-    type="button"
-    id="floatingCartButton"
-    class="floating-cart-button"
-    aria-label="Abrir mi pedido"
-  >
-    🛒 Ver mi pedido <span id="floatingCartCount">(0)</span>
-  </button>
-
-  <!-- PRODUCTOS Y APLICACIÓN -->
-  <script src="products.js?v=9"></script>
-  <script src="app.js?v=10"></script>
-
-  <!-- ENTRAR AL CATÁLOGO -->
-  <script>
-    const introScreen = document.getElementById("intro-screen");
-    const catalogContent = document.getElementById("catalog-content");
-    const enterButton = document.getElementById("enterCatalog");
-
-    enterButton.addEventListener("click", function () {
-      introScreen.classList.add("intro-hidden");
-      catalogContent.classList.add("catalog-visible");
-    });
-  </script>
-
-  <!-- FUNCIONAMIENTO DEL BOTÓN FIJO -->
-  <script>
-    const floatingCartButton = document.getElementById("floatingCartButton");
-    const floatingCartCount = document.getElementById("floatingCartCount");
-    const headerCartCount = document.getElementById("cartCount");
-    const headerCartButton = document.getElementById("openCart");
-    const closeCartButton = document.getElementById("closeCart");
-
-    function hideFloatingCartButton() {
-      floatingCartButton.classList.add("cart-is-open");
-    }
-
-    function showFloatingCartButton() {
-      floatingCartButton.classList.remove("cart-is-open");
-    }
-
-    floatingCartButton.addEventListener("click", function () {
-      hideFloatingCartButton();
-      headerCartButton.click();
-    });
-
-    headerCartButton.addEventListener("click", hideFloatingCartButton);
-
-    closeCartButton.addEventListener("click", showFloatingCartButton);
-
-    function updateFloatingCartCount() {
-      floatingCartCount.textContent = headerCartCount.textContent || "(0)";
-    }
-
-    updateFloatingCartCount();
-
-    const cartCountObserver = new MutationObserver(updateFloatingCartCount);
-
-    cartCountObserver.observe(headerCartCount, {
-      childList: true,
-      characterData: true,
-      subtree: true
-    });
-  </script>
-
-  <!-- ACTUALIZACIÓN AUTOMÁTICA -->
   <script>
     if ("serviceWorker" in navigator) {
-
-      let alreadyReloaded = false;
-      const hadController = !!navigator.serviceWorker.controller;
-
-      navigator.serviceWorker.addEventListener(
-        "controllerchange",
-        function () {
-          if (hadController && !alreadyReloaded) {
-            alreadyReloaded = true;
-            window.location.reload();
-          }
-        }
-      );
-
       window.addEventListener("load", async function () {
         try {
           const registration =
@@ -336,13 +141,11 @@
 
           await registration.update();
 
-          console.log("Distribuidora de Helados JyS: actualizaciones activadas.");
-
+          console.log("Actualización del sitio activada.");
         } catch (error) {
-          console.log("No se pudo actualizar el catálogo:", error);
+          console.log("Error al actualizar:", error);
         }
       });
-
     }
   </script>
 
