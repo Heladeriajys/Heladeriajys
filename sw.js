@@ -1,4 +1,5 @@
-const CACHE_NAME = "jys-catalogo-v1";
+
+const CACHE_NAME = "jys-catalogo-pausa-v2";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
@@ -32,9 +33,11 @@ self.addEventListener("fetch", event => {
         if (response.ok) {
           const copy = response.clone();
 
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
-          });
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(request, copy)
+            )
+          );
         }
 
         return response;
@@ -45,7 +48,7 @@ self.addEventListener("fetch", event => {
         if (cached) return cached;
 
         return new Response(
-          "No se pudo cargar el catálogo. Revisá tu conexión.",
+          "No se pudo cargar la página. Revisá tu conexión.",
           {
             status: 503,
             headers: {
