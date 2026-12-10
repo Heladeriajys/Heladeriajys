@@ -4,7 +4,7 @@ const PRODUCTS = [
   {
     id: 16,
     name: 'Agua "May Cream" (Caja x 40 un.)',
-    price: 5900,
+    price: 6500,
     category: 'Impulsivos',
     emoji: '🍦',
     flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
@@ -27,7 +27,7 @@ const PRODUCTS = [
   // BOMBONES
   { id: 3, name: 'Bombón "Val Cream" (Caja x 24 un.)', price: 14200, category: 'Bombones', emoji: '🍫' },
   { id: 5, name: 'Bombón Crocante "Val Cream" (Caja x 24 un.)', price: 14200, category: 'Bombones', emoji: '🍫' },
-  { id: 13, name: 'Alfabom "May Cream" (Caja x 18 un.)', price: 12500, category: 'Bombones', emoji: '🍪' },
+  { id: 13, name: 'Alfabom "May Cream" (Caja x 18 un.)', price: 13500, category: 'Bombones', emoji: '🍪' },
   { id: 32, name: 'Latidos "Val Cream" (Caja x 18 un.)', price: 13000, category: 'Bombones', emoji: '🍫' },
   {
     id: 35,
