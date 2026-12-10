@@ -4,7 +4,7 @@ const PRODUCTS = [
 {
   id: 16,
   name: 'Agua "May Cream" (Caja x 40 un.)',
-  price: 5900,
+  price: 6500,
   category: 'Impulsivos',
   emoji: '🍦',
   flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
