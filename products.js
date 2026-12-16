@@ -36,7 +36,14 @@ const PRODUCTS = [
 
 // POSTRES
 { id: 9, name: 'Pote 360cc "May Cream" (Pack x 12 un.)', price: 13500, category: 'Postres', emoji: '🍨' },
-{ id: 27, name: 'Tortas Heladas (Por unidad)', price: 15000, category: 'Postres', emoji: '🎂' },
+{
+  id: 27,
+  name: 'Tortas Heladas (Por unidad)',
+  price: 15000,
+  category: 'Postres',
+  emoji: '🎂',
+  flavors: ['Nuez', 'Oreo', 'Cereza', 'Almendra', 'Frutilla', 'Chocotorta', 'Tiramisú']
+},
 { id: 19, name: 'Copón "May Cream" (Caja x 12 un.)', price: 21500, category: 'Postres', emoji: '🍨' },
 { id: 15, name: 'Cassatas "May Cream" (Caja x 12 un.)', price: 16300, category: 'Postres', emoji: '🍰' },
 {
