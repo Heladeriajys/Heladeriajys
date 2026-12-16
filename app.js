@@ -15,845 +15,785 @@ const PAYMENT_ALIAS = "jys.helados";
 const PAYMENT_CBU = "4530000800064115348581";
 const PAYMENT_HOLDER = "Aldana Rocio Sempolis";
 const WHATSAPP_PHONE = "5492214949199";
-const CATALOG_URL = "https://heladeriajys.github.io/Heladeriajys/";
 
 let currentCategory = "Todos";
 let searchQuery = "";
 let cart = {};
 
 try {
-cart = JSON.parse(localStorage.getItem("jys-cart")) || {};
+  cart = JSON.parse(localStorage.getItem("jys-cart")) || {};
 } catch {
-cart = {};
+  cart = {};
 }
 
 const IMAGE_BY_ID = {
-1: "foto-cono-val.jpg",
-3: "foto-bombon-val.jpg",
-5: "foto-bombon-crocante-val.jpg",
-7: "foto-bombon-split.jpg",
-9: "foto-pote-360-may.jpg",
-10: "foto-pote-1400-may.jpg",
-11: "foto-pote-3-litros.jpg",
-12: "foto-carita-may.jpg",
-13: "foto-alfabom-may.jpg",
-14: "foto-rulo-relleno.jpg",
-15: "foto-cassata-may.jpg",
-16: "palito-agua-may.jpg",
-17: "foto-crema-val.jpg",
-18: "foto-rulito-may.jpg",
-19: "foto-copon-may.jpg",
-23: "foto-agua-val.jpg",
-25: "foto-balde-5-litros.jpg",
-26: "foto-mini-bombon-val.jpg",
-27: "foto-tortas-heladas.jpg",
-28: "foto-mini-bombon-crocante-val.jpg",
-29: "foto-tricolor.jpg",
-30: "foto-tricolor.jpg",
-31: "foto-tacitas-90cc.jpg",
-32: "foto-latidos.jpg",
-33: "foto-chupa-chups.jpg",
-34: "foto-alfa-granizado.jpg",
-35: "foto-alfatur.jpg",
-36: "foto-nevado.png"
+  1: "foto-cono-val.jpg",
+  3: "foto-bombon-val.jpg",
+  5: "foto-bombon-crocante-val.jpg",
+  7: "foto-bombon-split.jpg",
+  9: "foto-pote-360-may.jpg",
+  10: "foto-pote-1400-may.jpg",
+  11: "foto-pote-3-litros.jpg",
+  12: "foto-carita-may.jpg",
+  13: "foto-alfabom-may.jpg",
+  14: "foto-rulo-relleno.jpg",
+  15: "foto-cassata-may.jpg",
+  16: "palito-agua-may.jpg",
+  17: "foto-crema-val.jpg",
+  18: "foto-rulito-may.jpg",
+  19: "foto-copon-may.jpg",
+  23: "foto-agua-val.jpg",
+  25: "foto-balde-5-litros.jpg",
+  26: "foto-mini-bombon-val.jpg",
+  27: "foto-tortas-heladas.jpg",
+  28: "foto-mini-bombon-crocante-val.jpg",
+  29: "foto-tricolor.jpg",
+  30: "foto-tricolor.jpg",
+  31: "foto-tacitas-90cc.jpg",
+  32: "foto-latidos.jpg",
+  33: "foto-chupa-chups.jpg",
+  34: "foto-alfa-granizado.jpg",
+  35: "foto-alfatur.jpg",
+  36: "foto-nevado.png"
 };
 
 const money = n =>
-new Intl.NumberFormat("es-AR", {
-style: "currency",
-currency: "ARS",
-maximumFractionDigits: 0
-}).format(n || 0);
+  new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0
+  }).format(n || 0);
 
 function cartKey(id, flavor = "") {
-return ${id}::${flavor};
+  return `${id}::${flavor}`;
 }
 
 function parseCartKey(key) {
-const parts = String(key).split("::");
+  const parts = String(key).split("::");
 
-return {
-id: Number(parts[0]),
-flavor: parts.slice(1).join("::")
-};
+  return {
+    id: Number(parts[0]),
+    flavor: parts.slice(1).join("::")
+  };
 }
 
 function normalizeCart() {
-const normalized = {};
+  const normalized = {};
 
-Object.entries(cart).forEach(([key, qty]) => {
-if (typeof qty !== "number" || qty <= 0) return;
+  Object.entries(cart).forEach(([key, qty]) => {
+    if (typeof qty !== "number" || qty <= 0) return;
 
-if (key.includes("::")) {  
-  const { id } = parseCartKey(key);  
+    if (key.includes("::")) {
+      normalized[key] = (normalized[key] || 0) + qty;
+    } else {
+      const id = Number(key);
 
-  if (PRODUCTS.some(p => p.id === id)) {  
-    normalized[key] = (normalized[key] || 0) + qty;  
-  }  
-} else {  
-  const id = Number(key);  
+      if (PRODUCTS.some(p => p.id === id)) {
+        const newKey = cartKey(id);
+        normalized[newKey] = (normalized[newKey] || 0) + qty;
+      }
+    }
+  });
 
-  if (PRODUCTS.some(p => p.id === id)) {  
-    const newKey = cartKey(id);  
-    normalized[newKey] = (normalized[newKey] || 0) + qty;  
-  }  
-}
-
-});
-
-cart = normalized;
+  cart = normalized;
 }
 
 function getCartTotal() {
-return Object.entries(cart).reduce((total, [key, qty]) => {
-const { id } = parseCartKey(key);
-const product = PRODUCTS.find(p => p.id === id);
+  return Object.entries(cart).reduce((total, [key, qty]) => {
+    const { id } = parseCartKey(key);
+    const product = PRODUCTS.find(p => p.id === id);
 
-return total + (product ? product.price * qty : 0);
-
-}, 0);
+    return total + (product ? product.price * qty : 0);
+  }, 0);
 }
 
 function categories() {
-return ["Todos", ...new Set(PRODUCTS.map(p => p.category))];
+  return ["Todos", ...new Set(PRODUCTS.map(p => p.category))];
 }
 
 function openCartModal() {
-const modal =
-document.getElementById("cartModal") ||
-document.querySelector(".cart-sidebar");
+  const modal =
+    document.getElementById("cartModal") ||
+    document.querySelector(".cart-sidebar");
 
-if (modal) modal.classList.add("open", "active");
+  if (modal) modal.classList.add("open", "active");
 }
 
 function closeCartModal() {
-const modal =
-document.getElementById("cartModal") ||
-document.querySelector(".cart-sidebar");
+  const modal =
+    document.getElementById("cartModal") ||
+    document.querySelector(".cart-sidebar");
 
-if (modal) modal.classList.remove("open", "active");
+  if (modal) modal.classList.remove("open", "active");
 }
 
-// COMPARTIR CATÁLOGO
-function setupShareButton() {
-const header = document.querySelector(".header-container");
-
-if (!header || document.getElementById("shareCatalogBtn")) return;
-
-const button = document.createElement("button");
-
-button.id = "shareCatalogBtn";
-button.type = "button";
-button.textContent = "↗ Compartir";
-
-button.style.cssText =   border: 0;   border-radius: 20px;   padding: 9px 14px;   margin: 5px;   background: #ffe3eb;   color: #c43d68;   font-weight: 700;   cursor: pointer;  ;
-
-const cartButton =
-header.querySelector("#openCart") ||
-header.querySelector(".cart-btn-header");
-
-if (cartButton) {
-cartButton.insertAdjacentElement("beforebegin", button);
-} else {
-header.appendChild(button);
-}
-
-button.addEventListener("click", async () => {
-const shareData = {
-title: "Distribuidora de Helados JyS",
-text: "¡Mirá nuestro catálogo de helados!",
-url: CATALOG_URL
-};
-
-try {  
-  if (navigator.share) {  
-    await navigator.share(shareData);  
-  } else if (navigator.clipboard) {  
-    await navigator.clipboard.writeText(CATALOG_URL);  
-    alert("¡Enlace del catálogo copiado!");  
-  } else {  
-    window.prompt("Copiá el enlace del catálogo:", CATALOG_URL);  
-  }  
-} catch (error) {  
-  if (error.name !== "AbortError") {  
-    window.prompt("Copiá el enlace del catálogo:", CATALOG_URL);  
-  }  
-}
-
-});
-}
-
-// ETIQUETA NUEVO
-function renderNewBadge(product) {
-if (!product.isNew) return "";
-
-return   <span style="   display:inline-block;   background:#ff8fab;   color:white;   padding:4px 10px;   border-radius:20px;   font-size:11px;   font-weight:800;   margin-bottom:7px;   ">   NUEVO   </span>  ;
-}
-
-// FILTROS
 function renderFilters() {
-if (!filtersEl) return;
+  if (!filtersEl) return;
 
-filtersEl.innerHTML = categories().map(category =>   <button   type="button"   class="filter ${category === currentCategory ? "active" : ""}"   data-category="${category}">   ${category}   </button>  ).join("");
+  filtersEl.innerHTML = categories().map(category => `
+    <button
+      type="button"
+      class="filter ${category === currentCategory ? "active" : ""}"
+      data-category="${category}">
+      ${category}
+    </button>
+  `).join("");
 
-filtersEl.querySelectorAll(".filter").forEach(button => {
-button.onclick = () => {
-currentCategory = button.dataset.category;
-renderFilters();
-renderProducts();
-};
-});
+  filtersEl.querySelectorAll(".filter").forEach(button => {
+    button.onclick = () => {
+      currentCategory = button.dataset.category;
+      renderFilters();
+      renderProducts();
+    };
+  });
 }
 
-// IMÁGENES
 function productImage(product) {
-const image = IMAGE_BY_ID[product.id];
+  const image = IMAGE_BY_ID[product.id];
 
-if (!image) {
-return   <div class="product-image-fallback"   style="display:flex;width:100%;min-height:140px;align-items:center;justify-content:center;font-size:48px;background:#fff8fa;">   ${product.emoji || "🍦"}   </div>  ;
+  if (!image) {
+    return `
+      <div class="product-image-fallback"
+        style="display:flex;width:100%;min-height:140px;align-items:center;justify-content:center;font-size:48px;background:#fff8fa;">
+        ${product.emoji || "🍦"}
+      </div>
+    `;
+  }
+
+  return `
+    <img
+      src="${image}"
+      alt="${product.name}"
+      class="product-photo"
+      style="width:100%;height:auto;object-fit:contain;"
+      loading="lazy"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+
+    <div class="product-image-fallback"
+      style="display:none;width:100%;min-height:140px;align-items:center;justify-content:center;font-size:48px;background:#fff8fa;">
+      ${product.emoji || "🍦"}
+    </div>
+  `;
 }
 
-return `
-<img  
-src="${image}"  
-alt="${product.name}"  
-class="product-photo"  
-style="width:100%;height:auto;object-fit:contain;"  
-loading="lazy"  
-onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-
-<div class="product-image-fallback"  
-  style="display:none;width:100%;min-height:140px;align-items:center;justify-content:center;font-size:48px;background:#fff8fa;">  
-  ${product.emoji || "🍦"}  
-</div>
-
-`;
-}
-
-// DESCRIPCIÓN
-function renderProductDescription(product) {
-const description = product.description || "";
-
-if (!description) return "";
-
-return   <p class="product-description" style="   color:#777;   font-size:13px;   line-height:1.5;   margin:6px 0 10px;   ">   ${description}   </p>  ;
-}
-
-// SELECTOR DE SABORES
+// SELECCIÓN DE VARIOS SABORES
 function renderFlavorSelector(product) {
-if (!product.flavors || !product.flavors.length) {
-return "";
+  if (!product.flavors || !product.flavors.length) {
+    return "";
+  }
+
+  return `
+    <div class="flavor-selector" style="margin:12px 0;">
+
+      <label style="display:block;font-weight:600;margin-bottom:8px;font-size:14px;">
+        Elegí uno o varios sabores:
+      </label>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+
+        ${product.flavors.map(flavor => `
+          <label style="display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #f3b5c8;border-radius:8px;background:#fff8fa;font-size:13px;">
+
+            <input
+              type="checkbox"
+              class="product-flavor-checkbox"
+              data-product-id="${product.id}"
+              value="${flavor}"
+              style="accent-color:#f76f96;width:16px;height:16px;">
+
+            ${flavor}
+
+          </label>
+        `).join("")}
+
+      </div>
+
+      <small style="display:block;color:#777;margin-top:7px;font-size:12px;">
+        Cada sabor seleccionado agrega una caja completa.
+      </small>
+
+    </div>
+  `;
 }
 
-return `
-<div class="flavor-selector" style="  
-margin:10px 0;  
-width:100%;  
-max-width:100%;  
-min-width:0;  
-box-sizing:border-box;  
-overflow:hidden;  
-">
-
-<label style="  
-    display:block;  
-    font-weight:600;  
-    margin-bottom:8px;  
-    font-size:13px;  
-    color:#444;  
-  ">  
-    Elegí uno o varios sabores:  
-  </label>  
-
-  <div style="  
-    display:grid;  
-    grid-template-columns:repeat(2,minmax(0,1fr));  
-    gap:6px;  
-    width:100%;  
-    max-width:100%;  
-    box-sizing:border-box;  
-  ">  
-
-    ${product.flavors.map(flavor => `  
-      <label style="  
-        display:flex;  
-        align-items:center;  
-        gap:5px;  
-        min-width:0;  
-        padding:8px 6px;  
-        border:1px solid #f3b5c8;  
-        border-radius:9px;  
-        background:#fff8fa;  
-        font-size:11px;  
-        line-height:1.3;  
-        cursor:pointer;  
-        overflow:hidden;  
-      ">  
-
-        <input  
-          type="checkbox"  
-          class="product-flavor-checkbox"  
-          data-product-id="${product.id}"  
-          value="${flavor}"  
-          style="  
-            accent-color:#f76f96;  
-            width:14px;  
-            height:14px;  
-            min-width:14px;  
-            margin:0;  
-            flex-shrink:0;  
-            cursor:pointer;  
-          ">  
-
-        <span style="  
-          display:block;  
-          min-width:0;  
-          flex:1;  
-          overflow-wrap:anywhere;  
-        ">${flavor}</span>  
-
-      </label>  
-    `).join("")}  
-
-  </div>  
-
-  <small style="  
-    display:block;  
-    color:#888;  
-    margin-top:7px;  
-    font-size:11px;  
-    line-height:1.4;  
-  ">  
-    Cada sabor seleccionado agrega una caja completa.  
-  </small>  
-
-</div>
-
-`;
-}
-
-// MOSTRAR PRODUCTOS
 function renderProducts() {
-if (!productsEl) return;
+  if (!productsEl) return;
 
-let list = currentCategory === "Todos"
-? PRODUCTS
-: PRODUCTS.filter(p => p.category === currentCategory);
+  let list = currentCategory === "Todos"
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.category === currentCategory);
 
-if (searchQuery.trim()) {
-list = list.filter(p =>
-p.name.toLowerCase().includes(searchQuery.toLowerCase())
-);
-}
+  if (searchQuery.trim()) {
+    list = list.filter(p =>
+      p.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }
 
-if (!list.length) {
-productsEl.innerHTML =   <p style="grid-column:1/-1;text-align:center;padding:20px;color:#777">   No se encontraron productos.   </p>  ;
-return;
-}
+  if (!list.length) {
+    productsEl.innerHTML = `
+      <p style="grid-column:1/-1;text-align:center;padding:20px;color:#777">
+        No se encontraron productos.
+      </p>
+    `;
+    return;
+  }
 
-productsEl.innerHTML = list.map(product => `
-<div class="product-card">
+  productsEl.innerHTML = list.map(product => `
+    <div class="product-card">
 
-<div class="product-image-container">  
-    ${productImage(product)}  
-  </div>  
+      <div class="product-image-container">
+        ${productImage(product)}
+      </div>
 
-  <div class="product-info">  
+      <div class="product-info">
 
-    ${renderNewBadge(product)}  
+        <span class="product-category">${product.category}</span>
 
-    <span class="product-category">${product.category}</span>  
+        <h3 class="product-name">${product.name}</h3>
 
-    <h3 class="product-name">${product.name}</h3>  
+        <p class="product-price">${money(product.price)}</p>
 
-    ${renderProductDescription(product)}  
+        ${renderFlavorSelector(product)}
 
-    <p class="product-price">${money(product.price)}</p>  
+        <button type="button" class="add-to-cart-btn"
+          onclick="window.addToCart(${product.id})">
+          Agregar al carrito
+        </button>
 
-    ${renderFlavorSelector(product)}  
-
-    <button type="button" class="add-to-cart-btn"  
-      onclick="window.addToCart(${product.id})">  
-      Agregar al carrito  
-    </button>  
-
-  </div>  
-</div>
-
-`).join("");
+      </div>
+    </div>
+  `).join("");
 }
 
 if (searchInput) {
-searchInput.addEventListener("input", event => {
-searchQuery = event.target.value;
-renderProducts();
-});
+  searchInput.addEventListener("input", event => {
+    searchQuery = event.target.value;
+    renderProducts();
+  });
 }
 
-// GUARDAR CARRITO
 function saveCart() {
-localStorage.setItem("jys-cart", JSON.stringify(cart));
+  localStorage.setItem("jys-cart", JSON.stringify(cart));
 }
 
-// AGREGAR PRODUCTOS
+// AGREGAR PRODUCTOS Y VARIOS SABORES
 function addToCart(id) {
-const product = PRODUCTS.find(p => p.id === Number(id));
+  const product = PRODUCTS.find(p => p.id === Number(id));
 
-if (!product) return;
+  if (!product) return;
 
-if (product.flavors && product.flavors.length) {
-const selectedFlavors = [
-...document.querySelectorAll(
-.product-flavor-checkbox[data-product-id="${id}"]:checked
-)
-].map(input => input.value);
+  if (product.flavors && product.flavors.length) {
 
-if (!selectedFlavors.length) {  
-  alert("Por favor, elegí al menos un sabor.");  
-  return;  
-}  
+    const selectedFlavors = [
+      ...document.querySelectorAll(
+        `.product-flavor-checkbox[data-product-id="${id}"]:checked`
+      )
+    ].map(input => input.value);
 
-selectedFlavors.forEach(flavor => {  
-  const key = cartKey(id, flavor);  
-  cart[key] = (cart[key] || 0) + 1;  
-});  
+    if (!selectedFlavors.length) {
+      alert("Por favor, elegí al menos un sabor.");
+      return;
+    }
 
-document.querySelectorAll(  
-  `.product-flavor-checkbox[data-product-id="${id}"]`  
-).forEach(input => {  
-  input.checked = false;  
-});
+    selectedFlavors.forEach(flavor => {
+      const key = cartKey(id, flavor);
 
-} else {
-const key = cartKey(id, "");
-cart[key] = (cart[key] || 0) + 1;
-}
+      cart[key] = (cart[key] || 0) + 1;
+    });
 
-saveCart();
-renderCart();
-openCartModal();
+    document.querySelectorAll(
+      `.product-flavor-checkbox[data-product-id="${id}"]`
+    ).forEach(input => {
+      input.checked = false;
+    });
+
+  } else {
+
+    const key = cartKey(id, "");
+
+    cart[key] = (cart[key] || 0) + 1;
+  }
+
+  saveCart();
+  renderCart();
+  openCartModal();
 }
 
 window.addToCart = addToCart;
 
-// BOTONES DEL CARRITO
+// BOTONES DEL CARRITO: +, - Y PAPELERA
 if (cartItemsEl) {
-cartItemsEl.addEventListener("click", event => {
-const button = event.target.closest("[data-cart-action]");
 
-if (!button || !cartItemsEl.contains(button)) return;  
+  cartItemsEl.addEventListener("click", event => {
 
-const key = decodeURIComponent(button.dataset.cartKey || "");  
-const action = button.dataset.cartAction;  
+    const button = event.target.closest("[data-cart-action]");
 
-if (!Object.prototype.hasOwnProperty.call(cart, key)) return;  
+    if (!button || !cartItemsEl.contains(button)) return;
 
-if (action === "increase") {  
-  cart[key] += 1;  
-}  
+    const key = decodeURIComponent(button.dataset.cartKey || "");
+    const action = button.dataset.cartAction;
 
-if (action === "decrease") {  
-  cart[key] -= 1;  
+    if (!Object.prototype.hasOwnProperty.call(cart, key)) return;
 
-  if (cart[key] <= 0) {  
-    delete cart[key];  
-  }  
-}  
+    if (action === "increase") {
+      cart[key] += 1;
+    }
 
-if (action === "remove") {  
-  delete cart[key];  
-}  
+    if (action === "decrease") {
+      cart[key] -= 1;
 
-saveCart();  
-renderCart();
+      if (cart[key] <= 0) {
+        delete cart[key];
+      }
+    }
 
-});
+    if (action === "remove") {
+      delete cart[key];
+    }
+
+    saveCart();
+    renderCart();
+
+  });
+
 }
 
-// PANEL DE PAGO
 function createPaymentPanel() {
-if (
-!paymentMethodEl ||
-document.getElementById("paymentDetailsPanel")
-) return;
+  if (
+    !paymentMethodEl ||
+    document.getElementById("paymentDetailsPanel")
+  ) return;
 
-const panel = document.createElement("div");
-panel.id = "paymentDetailsPanel";
+  const panel = document.createElement("div");
 
-panel.style.cssText =
-"display:none;margin:12px 0;padding:16px;border:1px solid #dce8ec;border-radius:12px;background:#f3fbfc;color:#333;line-height:1.6;";
+  panel.id = "paymentDetailsPanel";
 
-paymentMethodEl.insertAdjacentElement("afterend", panel);
+  panel.style.cssText =
+    "display:none;margin:12px 0;padding:16px;border:1px solid #dce8ec;border-radius:12px;background:#f3fbfc;color:#333;line-height:1.6;";
 
-panel.addEventListener("click", async event => {
-const button = event.target.closest("[data-copy]");
+  paymentMethodEl.insertAdjacentElement("afterend", panel);
 
-if (!button) return;  
+  panel.addEventListener("click", async event => {
 
-const value = button.dataset.copy;  
+    const button = event.target.closest("[data-copy]");
 
-try {  
-  if (navigator.clipboard && window.isSecureContext) {  
-    await navigator.clipboard.writeText(value);  
-  } else {  
-    const temporaryInput = document.createElement("textarea");  
+    if (!button) return;
 
-    temporaryInput.value = value;  
-    temporaryInput.style.position = "fixed";  
-    temporaryInput.style.opacity = "0";  
+    const value = button.dataset.copy;
 
-    document.body.appendChild(temporaryInput);  
-    temporaryInput.select();  
+    try {
 
-    const copied = document.execCommand("copy");  
-    temporaryInput.remove();  
+      if (navigator.clipboard && window.isSecureContext) {
 
-    if (!copied) throw new Error("No se pudo copiar");  
-  }  
+        await navigator.clipboard.writeText(value);
 
-  const originalText = button.textContent;  
-  button.textContent = "¡Copiado!";  
+      } else {
 
-  setTimeout(() => {  
-    button.textContent = originalText;  
-  }, 1500);  
+        const temporaryInput = document.createElement("textarea");
 
-} catch {  
-  window.prompt("Copiá este dato:", value);  
-}
+        temporaryInput.value = value;
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
 
-});
+        document.body.appendChild(temporaryInput);
+
+        temporaryInput.select();
+
+        const copied = document.execCommand("copy");
+
+        temporaryInput.remove();
+
+        if (!copied) throw new Error("No se pudo copiar");
+      }
+
+      const originalText = button.textContent;
+
+      button.textContent = "¡Copiado!";
+
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 1500);
+
+    } catch {
+
+      window.prompt("Copiá este dato:", value);
+
+    }
+
+  });
 }
 
 function renderPaymentPanel() {
-if (!paymentMethodEl) return;
+  if (!paymentMethodEl) return;
 
-createPaymentPanel();
+  createPaymentPanel();
 
-const panel = document.getElementById("paymentDetailsPanel");
+  const panel = document.getElementById("paymentDetailsPanel");
 
-if (!panel) return;
+  if (!panel) return;
 
-const method = paymentMethodEl.value;
-const total = getCartTotal();
+  const method = paymentMethodEl.value;
+  const total = getCartTotal();
 
-if (method === "Transferencia") {
-panel.style.display = "block";
+  if (method === "Transferencia") {
 
-panel.innerHTML = `  
-  <h3 style="margin:0 0 10px;font-size:18px">  
-    Datos para transferir  
-  </h3>  
+    panel.style.display = "block";
 
-  <p style="margin-bottom:8px">  
-    <strong>Titular:</strong><br>${PAYMENT_HOLDER}  
-  </p>  
+    panel.innerHTML = `
+      <h3 style="margin:0 0 10px;font-size:18px">
+        Datos para transferir
+      </h3>
 
-  <p style="margin-bottom:10px">  
-    <strong>Alias:</strong><br>  
-    <span style="overflow-wrap:anywhere">${PAYMENT_ALIAS}</span><br>  
+      <p style="margin-bottom:8px">
+        <strong>Titular:</strong><br>${PAYMENT_HOLDER}
+      </p>
 
-    <button type="button" data-copy="${PAYMENT_ALIAS}"  
-      style="margin-top:6px;padding:8px 12px;border:0;border-radius:7px;background:#d8f3f5;cursor:pointer;font-weight:600">  
-      Copiar alias  
-    </button>  
-  </p>  
+      <p style="margin-bottom:10px">
+        <strong>Alias:</strong><br>
+        <span style="overflow-wrap:anywhere">${PAYMENT_ALIAS}</span><br>
 
-  <p style="margin-bottom:10px">  
-    <strong>CBU:</strong><br>  
-    <span style="overflow-wrap:anywhere">${PAYMENT_CBU}</span><br>  
+        <button type="button" data-copy="${PAYMENT_ALIAS}"
+          style="margin-top:6px;padding:8px 12px;border:0;border-radius:7px;background:#d8f3f5;cursor:pointer;font-weight:600">
+          Copiar alias
+        </button>
+      </p>
 
-    <button type="button" data-copy="${PAYMENT_CBU}"  
-      style="margin-top:6px;padding:8px 12px;border:0;border-radius:7px;background:#d8f3f5;cursor:pointer;font-weight:600">  
-      Copiar CBU  
-    </button>  
-  </p>  
+      <p style="margin-bottom:10px">
+        <strong>CBU:</strong><br>
+        <span style="overflow-wrap:anywhere">${PAYMENT_CBU}</span><br>
 
-  <div style="padding:12px;background:#fff;border-radius:8px;margin-top:8px">  
-    <strong>Total del pedido:</strong>  
+        <button type="button" data-copy="${PAYMENT_CBU}"
+          style="margin-top:6px;padding:8px 12px;border:0;border-radius:7px;background:#d8f3f5;cursor:pointer;font-weight:600">
+          Copiar CBU
+        </button>
+      </p>
 
-    <div style="font-size:23px;font-weight:700;color:#087e8b">  
-      ${money(total)}  
-    </div>  
-  </div>  
+      <div style="padding:12px;background:#fff;border-radius:8px;margin-top:8px">
 
-  <p style="font-size:13px;margin-top:10px">  
-    Verificá el titular y el importe antes de transferir.  
-    El pago queda pendiente hasta que se confirme la transferencia.  
-  </p>  
-`;
+        <strong>Total del pedido:</strong>
 
-} else if (method === "Mercado Pago") {
-panel.style.display = "block";
+        <div style="font-size:23px;font-weight:700;color:#087e8b">
+          ${money(total)}
+        </div>
 
-panel.innerHTML = `  
-  <h3 style="margin:0 0 8px;font-size:18px">  
-    Pago con billetera virtual  
-  </h3>  
+      </div>
 
-  <p>El total de tu pedido es <strong>${money(total)}</strong>.</p>  
+      <p style="font-size:13px;margin-top:10px">
+        Verificá el titular y el importe antes de transferir.
+        El pago queda pendiente hasta que se confirme la transferencia.
+      </p>
+    `;
 
-  <p style="margin-top:8px">  
-    Enviá tu pedido por WhatsApp para solicitar un enlace de pago.  
-    El enlace debe generarse por el importe correcto.  
-  </p>  
+  } else if (method === "Mercado Pago") {
 
-  <p style="font-size:13px;margin-top:8px">  
-    Todavía no se realizó ningún pago.  
-  </p>  
-`;
+    panel.style.display = "block";
 
-} else {
-panel.style.display = "none";
-panel.innerHTML = "";
-}
+    panel.innerHTML = `
+      <h3 style="margin:0 0 8px;font-size:18px">
+        Pago con billetera virtual
+      </h3>
+
+      <p>El total de tu pedido es <strong>${money(total)}</strong>.</p>
+
+      <p style="margin-top:8px">
+        Enviá tu pedido por WhatsApp para solicitar un enlace de pago.
+        El enlace debe generarse por el importe correcto.
+      </p>
+
+      <p style="font-size:13px;margin-top:8px">
+        Todavía no se realizó ningún pago.
+      </p>
+    `;
+
+  } else {
+
+    panel.style.display = "none";
+    panel.innerHTML = "";
+
+  }
 }
 
 if (paymentMethodEl) {
-paymentMethodEl.addEventListener("change", renderPaymentPanel);
+  paymentMethodEl.addEventListener("change", renderPaymentPanel);
 }
 
 // MOSTRAR CARRITO
 function renderCart() {
-if (!cartItemsEl) return;
+  if (!cartItemsEl) return;
 
-const entries = Object.entries(cart);
+  const entries = Object.entries(cart);
 
-if (!entries.length) {
-cartItemsEl.innerHTML =
-"<p class='empty-cart'>Tu carrito está vacío</p>";
+  if (!entries.length) {
 
-} else {
-cartItemsEl.innerHTML = entries.map(([key, qty]) => {
-const { id, flavor } = parseCartKey(key);
-const product = PRODUCTS.find(p => p.id === id);
+    cartItemsEl.innerHTML =
+      "<p class='empty-cart'>Tu carrito está vacío</p>";
 
-if (!product) return "";  
+  } else {
 
-  const subtotal = product.price * qty;  
-  const encodedKey = encodeURIComponent(key);  
+    cartItemsEl.innerHTML = entries.map(([key, qty]) => {
 
-  return `  
-    <div class="cart-item">  
+      const { id, flavor } = parseCartKey(key);
 
-      <div>  
-        <strong>${product.name}</strong>  
+      const product = PRODUCTS.find(p => p.id === id);
 
-        ${flavor ? `  
-          <div style="color:#087e8b;font-weight:600;margin-top:4px;">  
-            Sabor: ${flavor}  
-          </div>  
-        ` : ""}  
+      if (!product) return "";
 
-        <div>  
-          ${money(product.price)} x ${qty} = ${money(subtotal)}  
-        </div>  
-      </div>  
+      const subtotal = product.price * qty;
 
-      <div class="cart-controls"  
-        style="display:flex;align-items:center;gap:7px;">  
+      const encodedKey = encodeURIComponent(key);
 
-        <button type="button"  
-          data-cart-action="decrease"  
-          data-cart-key="${encodedKey}"  
-          aria-label="Quitar una unidad"  
-          title="Quitar una unidad">  
-          −  
-        </button>  
+      return `
+        <div class="cart-item">
 
-        <span>${qty}</span>  
+          <div>
 
-        <button type="button"  
-          data-cart-action="increase"  
-          data-cart-key="${encodedKey}"  
-          aria-label="Agregar una unidad"  
-          title="Agregar una unidad">  
-          +  
-        </button>  
+            <strong>${product.name}</strong>
 
-        <button type="button"  
-          data-cart-action="remove"  
-          data-cart-key="${encodedKey}"  
-          aria-label="Eliminar producto completo"  
-          title="Eliminar producto completo"  
-          style="border:0;background:#ffe3eb;color:#c43d68;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:16px;">  
-          🗑️  
-        </button>  
+            ${flavor ? `
+              <div style="color:#087e8b;font-weight:600;margin-top:4px;">
+                Sabor: ${flavor}
+              </div>
+            ` : ""}
 
-      </div>  
-    </div>  
-  `;  
-}).join("");
+            <div>
+              ${money(product.price)} x ${qty} = ${money(subtotal)}
+            </div>
 
+          </div>
+
+          <div class="cart-controls"
+            style="display:flex;align-items:center;gap:7px;">
+
+            <button type="button"
+              data-cart-action="decrease"
+              data-cart-key="${encodedKey}"
+              aria-label="Quitar una unidad"
+              title="Quitar una unidad">
+              −
+            </button>
+
+            <span>${qty}</span>
+
+            <button type="button"
+              data-cart-action="increase"
+              data-cart-key="${encodedKey}"
+              aria-label="Agregar una unidad"
+              title="Agregar una unidad">
+              +
+            </button>
+
+            <button type="button"
+              data-cart-action="remove"
+              data-cart-key="${encodedKey}"
+              aria-label="Eliminar producto completo"
+              title="Eliminar producto completo"
+              style="border:0;background:#ffe3eb;color:#c43d68;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:16px;">
+              🗑️
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+  }
+
+  const count = Object.values(cart).reduce(
+    (sum, qty) => sum + qty, 0
+  );
+
+  if (cartTotalEl) {
+    cartTotalEl.textContent = money(getCartTotal());
+  }
+
+  if (cartCountEl) {
+    cartCountEl.textContent = `(${count})`;
+  }
+
+  if (minAmountNoticeEl) {
+    minAmountNoticeEl.style.display = "none";
+  }
+
+  if (whatsappBtn) {
+    whatsappBtn.disabled = false;
+    whatsappBtn.style.opacity = "1";
+    whatsappBtn.style.cursor = "pointer";
+  }
+
+  document.querySelectorAll(
+    ".cart-btn-header, #openCart, #openCartBtn"
+  ).forEach(button => {
+    button.onclick = openCartModal;
+  });
+
+  renderPaymentPanel();
 }
 
-const count = Object.values(cart).reduce(
-(sum, qty) => sum + qty, 0
-);
-
-if (cartTotalEl) {
-cartTotalEl.textContent = money(getCartTotal());
-}
-
-if (cartCountEl) {
-cartCountEl.textContent = (${count});
-}
-
-if (minAmountNoticeEl) {
-minAmountNoticeEl.style.display = "none";
-}
-
-if (whatsappBtn) {
-whatsappBtn.disabled = false;
-whatsappBtn.style.opacity = "1";
-whatsappBtn.style.cursor = "pointer";
-}
-
-document.querySelectorAll(
-".cart-btn-header, #openCart, #openCartBtn"
-).forEach(button => {
-button.onclick = openCartModal;
-});
-
-renderPaymentPanel();
-}
-
-// VACIAR CARRITO DESPUÉS DEL PEDIDO
+// VACIAR CARRITO AUTOMÁTICAMENTE
 function clearCartAfterOrder() {
-cart = {};
+  cart = {};
 
-localStorage.removeItem("jys-cart");
+  localStorage.removeItem("jys-cart");
 
-renderCart();
+  renderCart();
 
-if (deliveryAddressEl) {
-deliveryAddressEl.value = "";
-}
+  if (deliveryAddressEl) {
+    deliveryAddressEl.value = "";
+  }
 
-if (orderNotesEl) {
-orderNotesEl.value = "";
-}
+  if (orderNotesEl) {
+    orderNotesEl.value = "";
+  }
 
-renderPaymentPanel();
-closeCartModal();
+  renderPaymentPanel();
+  closeCartModal();
 }
 
 if (closeCartBtn) {
-closeCartBtn.onclick = closeCartModal;
+  closeCartBtn.onclick = closeCartModal;
 }
 
 // PEDIDO POR WHATSAPP
 if (whatsappBtn) {
-whatsappBtn.onclick = () => {
-const entries = Object.entries(cart).filter(([key, qty]) => {
-const { id } = parseCartKey(key);
 
-return PRODUCTS.some(p => p.id === id) && qty > 0;  
-});  
+  whatsappBtn.onclick = () => {
 
-if (!entries.length) {  
-  alert("Tu carrito está vacío.");  
-  return;  
-}  
+    const entries = Object.entries(cart).filter(([key, qty]) => {
 
-const total = getCartTotal();  
+      const { id } = parseCartKey(key);
 
-const address = deliveryAddressEl  
-  ? deliveryAddressEl.value.trim()  
-  : "";  
+      return PRODUCTS.some(p => p.id === id) && qty > 0;
 
-const payment = paymentMethodEl  
-  ? paymentMethodEl.value  
-  : "No especificada";  
+    });
 
-const notes = orderNotesEl  
-  ? orderNotesEl.value.trim()  
-  : "";  
+    if (!entries.length) {
+      alert("Tu carrito está vacío.");
+      return;
+    }
 
-if (!address) {  
-  alert("Por favor, ingresá tu dirección de entrega antes de enviar.");  
-  return;  
-}  
+    const total = getCartTotal();
 
-let message =  
-  "¡Hola! Quisiera realizar el siguiente pedido:\n\n";  
+    const address = deliveryAddressEl
+      ? deliveryAddressEl.value.trim()
+      : "";
 
-entries.forEach(([key, qty]) => {  
-  const { id, flavor } = parseCartKey(key);  
-  const product = PRODUCTS.find(p => p.id === id);  
+    const payment = paymentMethodEl
+      ? paymentMethodEl.value
+      : "No especificada";
 
-  if (product) {  
-    message += `• ${product.name}`;  
+    const notes = orderNotesEl
+      ? orderNotesEl.value.trim()
+      : "";
 
-    if (flavor) {  
-      message += ` - Sabor: ${flavor}`;  
-    }  
+    if (!address) {
+      alert("Por favor, ingresá tu dirección de entrega antes de enviar.");
+      return;
+    }
 
-    message += ` x${qty} - ${money(product.price * qty)}\n`;  
-  }  
-});  
+    let message =
+      "¡Hola! Quisiera realizar el siguiente pedido:\n\n";
 
-message += `\n*Total:* ${money(total)}`;  
-message += `\n*Forma de pago:* ${payment}`;  
-message += `\n*Dirección:* ${address}`;  
+    entries.forEach(([key, qty]) => {
 
-if (payment === "Transferencia") {  
-  message += "\n\n*Datos para transferir*";  
-  message += `\nTitular: ${PAYMENT_HOLDER}`;  
-  message += `\nAlias: ${PAYMENT_ALIAS}`;  
-  message += `\nCBU: ${PAYMENT_CBU}`;  
-  message += `\nImporte: ${money(total)}`;  
-  message += "\nEl pago queda pendiente de verificación.";  
-}  
+      const { id, flavor } = parseCartKey(key);
 
-if (payment === "Mercado Pago") {  
-  message +=  
-    "\n\nQuisiera recibir un enlace de pago por billetera virtual.";  
-}  
+      const product = PRODUCTS.find(p => p.id === id);
 
-if (notes) {  
-  message += `\n*Notas:* ${notes}`;  
-}  
+      if (product) {
 
-const url =  
-  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;  
+        message += `• ${product.name}`;
 
-const whatsappWindow = window.open(url, "_blank");  
+        if (flavor) {
+          message += ` - Sabor: ${flavor}`;
+        }
 
-if (whatsappWindow) {  
-  clearCartAfterOrder();  
-} else {  
-  alert(  
-    "No se pudo abrir WhatsApp. Permití las ventanas emergentes e intentá nuevamente. Tu carrito sigue guardado."  
-  );  
-}
+        message += ` x${qty} - ${money(product.price * qty)}\n`;
 
-};
+      }
+
+    });
+
+    message += `\n*Total:* ${money(total)}`;
+    message += `\n*Forma de pago:* ${payment}`;
+    message += `\n*Dirección:* ${address}`;
+
+    if (payment === "Transferencia") {
+
+      message += "\n\n*Datos para transferir*";
+      message += `\nTitular: ${PAYMENT_HOLDER}`;
+      message += `\nAlias: ${PAYMENT_ALIAS}`;
+      message += `\nCBU: ${PAYMENT_CBU}`;
+      message += `\nImporte: ${money(total)}`;
+      message += "\nEl pago queda pendiente de verificación.";
+
+    }
+
+    if (payment === "Mercado Pago") {
+
+      message +=
+        "\n\nQuisiera recibir un enlace de pago por billetera virtual.";
+
+    }
+
+    if (notes) {
+      message += `\n*Notas:* ${notes}`;
+    }
+
+    const url =
+      `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+
+    const whatsappWindow = window.open(url, "_blank");
+
+    if (whatsappWindow) {
+
+      clearCartAfterOrder();
+
+    } else {
+
+      alert(
+        "No se pudo abrir WhatsApp. Permití las ventanas emergentes e intentá nuevamente. Tu carrito sigue guardado."
+      );
+
+    }
+
+  };
+
 }
 
 // INICIALIZACIÓN
 createPaymentPanel();
-setupShareButton();
 
 if (typeof PRODUCTS === "undefined" || !Array.isArray(PRODUCTS)) {
-if (productsEl) {
-productsEl.innerHTML =   <p style="grid-column:1/-1;text-align:center;padding:20px;color:#b00020">   No se pudieron cargar los productos. Recargá la página o intentá más tarde.   </p>  ;
-}
+
+  if (productsEl) {
+
+    productsEl.innerHTML = `
+      <p style="grid-column:1/-1;text-align:center;padding:20px;color:#b00020">
+        No se pudieron cargar los productos. Recargá la página o intentá más tarde.
+      </p>
+    `;
+
+  }
 
 } else {
-normalizeCart();
 
-Object.keys(cart).forEach(key => {
-const { id } = parseCartKey(key);
+  normalizeCart();
 
-if (!PRODUCTS.some(p => p.id === id)) {  
-  delete cart[key];  
-}
+  Object.keys(cart).forEach(key => {
 
-});
+    const { id } = parseCartKey(key);
 
-saveCart();
-renderFilters();
-renderProducts();
-renderCart();
-}
+    if (!PRODUCTS.some(p => p.id === id)) {
+      delete cart[key];
+    }
+
+  });
+
+  saveCart();
+  renderFilters();
+  renderProducts();
+  renderCart();
+
+      }
