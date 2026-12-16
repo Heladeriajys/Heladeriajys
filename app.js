@@ -776,7 +776,7 @@ if (!address) {
 }  
 
 let message =  
-  "¡Hola! Quisiera realizar el siguiente pedido:\n\n";
+  "¡Hola! Quisiera realizar el siguiente pedido:\n\n";  
 
 entries.forEach(([key, qty]) => {  
   const { id, flavor } = parseCartKey(key);  
@@ -856,4 +856,4 @@ saveCart();
 renderFilters();
 renderProducts();
 renderCart();
-    }
+}
