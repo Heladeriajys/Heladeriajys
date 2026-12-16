@@ -1,13 +1,20 @@
-
 const PRODUCTS = [
 // IMPULSIVOS
 {
-  id: 16,
-  name: 'Agua "May Cream" (Caja x 40 un.)',
-  price: 5900,
-  category: 'Impulsivos',
-  emoji: '🍦',
-  flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
+id: 16,
+name: 'Agua "May Cream" (Caja x 40 un.)',
+price: 5900,
+category: 'Impulsivos',
+emoji: '🍦',
+flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
+},
+{
+id: 23,
+name: 'Agua "Val Cream" (Caja x 36 un.)',
+price: 6500,
+category: 'Impulsivos',
+emoji: '🍦',
+flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
 },
 { id: 17, name: 'Crema "Val Cream" (Caja x 30 un.)', price: 9000, category: 'Impulsivos', emoji: '🍦' },
 { id: 18, name: 'Rulito "May Cream" (Caja x 24 un.)', price: 6000, category: 'Impulsivos', emoji: '🍦' },
@@ -22,13 +29,13 @@ const PRODUCTS = [
 { id: 13, name: 'Alfabom "May Cream" (Caja x 18 un.)', price: 12500, category: 'Bombones', emoji: '🍪' },
 { id: 32, name: 'Latidos "Val Cream" (Caja x 18 un.)', price: 13000, category: 'Bombones', emoji: '🍫' },
 {
-  id: 35,
-  name: 'ALFATUR (Caja x 12 un.)',
-  price: 15000,
-  category: 'Bombones',
-  emoji: '🍫',
-  isNew: true,
-  flavors: ['Pink', 'Cielo', 'Menta', 'White']
+id: 35,
+name: 'ALFATUR (Caja x 12 un.)',
+price: 15000,
+category: 'Bombones',
+emoji: '🍫',
+isNew: true,
+flavors: ['Pink', 'Cielo', 'Menta', 'White']
 },
 
 // CONOS
@@ -40,20 +47,20 @@ const PRODUCTS = [
 { id: 19, name: 'Copón "May Cream" (Caja x 12 un.)', price: 21000, category: 'Postres', emoji: '🍨' },
 { id: 15, name: 'Cassatas "May Cream" (Caja x 12 un.)', price: 16300, category: 'Postres', emoji: '🍰' },
 {
-  id: 29,
-  name: 'Tricolor "Postre helado" (Caja x 8 un.)',
-  price: 15000,
-  category: 'Postres',
-  emoji: '🍰',
-  isNew: true
+id: 29,
+name: 'Tricolor "Postre helado" (Caja x 8 un.)',
+price: 15000,
+category: 'Postres',
+emoji: '🍰',
+isNew: true
 },
 {
-  id: 30,
-  name: 'Tricolor "Postre helado" (Caja x 20 un.)',
-  price: 36500,
-  category: 'Postres',
-  emoji: '🍰',
-  isNew: true
+id: 30,
+name: 'Tricolor "Postre helado" (Caja x 20 un.)',
+price: 36500,
+category: 'Postres',
+emoji: '🍰',
+isNew: true
 },
 { id: 31, name: 'Tacitas 90cc (Caja x 24 un.)', price: 15500, category: 'Postres', emoji: '🍨' },
 
