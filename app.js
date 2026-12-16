@@ -1,3 +1,4 @@
+
 const productsEl = document.getElementById("products");
 const filtersEl = document.getElementById("filters");
 const cartItemsEl = document.getElementById("cartItems");
@@ -284,6 +285,8 @@ function renderFlavorSelector(product) {
     return "";
   }
 
+  const isCake = product.id === 27;
+
   return `
     <div class="flavor-selector" style="
       margin:10px 0;
@@ -301,7 +304,7 @@ function renderFlavorSelector(product) {
         font-size:13px;
         color:#444;
       ">
-        Elegí uno o varios sabores:
+        ${isCake ? "Elegí 1 o 2 sabores:" : "Elegí uno o varios sabores:"}
       </label>
 
       <div style="
@@ -363,7 +366,9 @@ function renderFlavorSelector(product) {
         font-size:11px;
         line-height:1.4;
       ">
-        Cada sabor seleccionado agrega una caja completa.
+        ${isCake
+          ? "Podés elegir un sabor o combinar dos en una misma torta."
+          : "Cada sabor seleccionado agrega una caja completa."}
       </small>
 
     </div>
@@ -454,10 +459,23 @@ function addToCart(id) {
       return;
     }
 
-    selectedFlavors.forEach(flavor => {
+    if (Number(id) === 27 && selectedFlavors.length > 2) {
+      alert("Para cada torta podés elegir solamente 1 o 2 sabores.");
+      return;
+    }
+
+    if (Number(id) === 27) {
+      const flavor = selectedFlavors.join(" + ");
       const key = cartKey(id, flavor);
+
       cart[key] = (cart[key] || 0) + 1;
-    });
+
+    } else {
+      selectedFlavors.forEach(flavor => {
+        const key = cartKey(id, flavor);
+        cart[key] = (cart[key] || 0) + 1;
+      });
+    }
 
     document.querySelectorAll(
       `.product-flavor-checkbox[data-product-id="${id}"]`
@@ -790,111 +808,4 @@ if (whatsappBtn) {
     });
 
     if (!entries.length) {
-      alert("Tu carrito está vacío.");
-      return;
-    }
-
-    const total = getCartTotal();
-
-    const address = deliveryAddressEl
-      ? deliveryAddressEl.value.trim()
-      : "";
-
-    const payment = paymentMethodEl
-      ? paymentMethodEl.value
-      : "No especificada";
-
-    const notes = orderNotesEl
-      ? orderNotesEl.value.trim()
-      : "";
-
-    if (!address) {
-      alert("Por favor, ingresá tu dirección de entrega antes de enviar.");
-      return;
-    }
-
-    let message =
-      "¡Hola! Quisiera realizar el siguiente pedido:\n\n";
-
-    entries.forEach(([key, qty]) => {
-      const { id, flavor } = parseCartKey(key);
-      const product = PRODUCTS.find(p => p.id === id);
-
-      if (product) {
-        message += `• ${product.name}`;
-
-        if (flavor) {
-          message += ` - Sabor: ${flavor}`;
-        }
-
-        message += ` x${qty} - ${money(product.price * qty)}\n`;
-      }
-    });
-
-    message += `\n*Total:* ${money(total)}`;
-    message += `\n*Forma de pago:* ${payment}`;
-    message += `\n*Dirección:* ${address}`;
-
-    if (payment === "Transferencia") {
-      message += "\n\n*Datos para transferir*";
-      message += `\nTitular: ${PAYMENT_HOLDER}`;
-      message += `\nAlias: ${PAYMENT_ALIAS}`;
-      message += `\nCBU: ${PAYMENT_CBU}`;
-      message += `\nImporte: ${money(total)}`;
-      message += "\nEl pago queda pendiente de verificación.";
-    }
-
-    if (payment === "Mercado Pago") {
-      message +=
-        "\n\nQuisiera recibir un enlace de pago por billetera virtual.";
-    }
-
-    if (notes) {
-      message += `\n*Notas:* ${notes}`;
-    }
-
-    const url =
-      `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-
-    const whatsappWindow = window.open(url, "_blank");
-
-    if (whatsappWindow) {
-      clearCartAfterOrder();
-    } else {
-      alert(
-        "No se pudo abrir WhatsApp. Permití las ventanas emergentes e intentá nuevamente. Tu carrito sigue guardado."
-      );
-    }
-  };
-}
-
-// INICIALIZACIÓN
-createPaymentPanel();
-setupShareButton();
-
-if (typeof PRODUCTS === "undefined" || !Array.isArray(PRODUCTS)) {
-  if (productsEl) {
-    productsEl.innerHTML = `
-      <p style="grid-column:1/-1;text-align:center;padding:20px;color:#b00020">
-        No se pudieron cargar los productos. Recargá la página o intentá más tarde.
-      </p>
-    `;
-  }
-
-} else {
-  normalizeCart();
-
-  Object.keys(cart).forEach(key => {
-    const { id } = parseCartKey(key);
-
-    if (!PRODUCTS.some(p => p.id === id)) {
-      delete cart[key];
-    }
-  });
-
-  saveCart();
-  renderFilters();
-  renderProducts();
-  renderCart();
-}
-
+      alert("Tu ca
