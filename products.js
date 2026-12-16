@@ -9,14 +9,6 @@ const PRODUCTS = [
     emoji: '🍦',
     flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
   },
-  {
-    id: 23,
-    name: 'Agua "Val Cream" (Caja x 36 un.)',
-    price: 6500,
-    category: 'Impulsivos',
-    emoji: '🍦',
-    flavors: ['ANANÁ', 'FRUTILLA', 'MANZANA', 'UVA', 'NARANJA', 'CHICLE', 'LIMÓN']
-  },
   { id: 17, name: 'Crema "Val Cream" (Caja x 30 un.)', price: 9000, category: 'Impulsivos', emoji: '🍦' },
   { id: 18, name: 'Rulito "May Cream" (Caja x 24 un.)', price: 6800, category: 'Impulsivos', emoji: '🍦' },
   { id: 14, name: 'Rulo Relleno "May Cream" (Caja x 24 un.)', price: 12000, category: 'Impulsivos', emoji: '🌀' },
@@ -44,7 +36,21 @@ const PRODUCTS = [
 
   // POSTRES
   { id: 9, name: 'Pote 360cc "May Cream" (Pack x 12 un.)', price: 14000, category: 'Postres', emoji: '🍨' },
-  { id: 27, name: 'Tortas Heladas (Por unidad)', price: 15000, category: 'Postres', emoji: '🎂' },
+  {
+    id: 27,
+    name: 'Tortas Heladas (Por unidad)',
+    price: 15000,
+    category: 'Postres',
+    emoji: '🎂',
+    flavors: ['Nuez', 'Oreo', 'Almendra', 'Frutillas', 'Cereza', 'Chocotorta', 'Tiramisú']
+  },
+  {
+    id: 36,
+    name: 'Nevado',
+    price: 10000,
+    category: 'Postres',
+    emoji: '🍦'
+  },
   { id: 19, name: 'Copón "May Cream" (Caja x 12 un.)', price: 22000, category: 'Postres', emoji: '🍨' },
   { id: 15, name: 'Cassatas "May Cream" (Caja x 12 un.)', price: 16300, category: 'Postres', emoji: '🍰' },
   {
