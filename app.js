@@ -1,3 +1,4 @@
+
 const productsEl = document.getElementById("products");
 const filtersEl = document.getElementById("filters");
 const cartItemsEl = document.getElementById("cartItems");
@@ -127,6 +128,8 @@ function closeCartModal() {
   if (modal) modal.classList.remove("open", "active");
 }
 
+/* FILTROS */
+
 function renderFilters() {
   if (!filtersEl) return;
 
@@ -148,6 +151,8 @@ function renderFilters() {
   });
 }
 
+/* IMÁGENES */
+
 function productImage(product) {
   const image = IMAGE_BY_ID[product.id];
 
@@ -165,7 +170,6 @@ function productImage(product) {
       src="${image}"
       alt="${product.name}"
       class="product-photo"
-      style="width:100%;height:auto;object-fit:contain;"
       loading="lazy"
       onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
 
@@ -176,45 +180,48 @@ function productImage(product) {
   `;
 }
 
-// SELECCIÓN DE VARIOS SABORES
+/* SELECTOR DE VARIOS SABORES */
+
 function renderFlavorSelector(product) {
   if (!product.flavors || !product.flavors.length) {
     return "";
   }
 
   return `
-    <div class="flavor-selector" style="margin:12px 0;">
+    <div class="flavor-selector">
 
-      <label style="display:block;font-weight:600;margin-bottom:8px;font-size:14px;">
+      <label style="display:block;font-weight:600;margin-bottom:8px;font-size:13px;">
         Elegí uno o varios sabores:
       </label>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="flavor-grid">
 
         ${product.flavors.map(flavor => `
-          <label style="display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #f3b5c8;border-radius:8px;background:#fff8fa;font-size:13px;">
+          <label class="flavor-option">
 
             <input
               type="checkbox"
               class="product-flavor-checkbox"
               data-product-id="${product.id}"
               value="${flavor}"
-              style="accent-color:#f76f96;width:16px;height:16px;">
+            >
 
-            ${flavor}
+            <span>${flavor}</span>
 
           </label>
         `).join("")}
 
       </div>
 
-      <small style="display:block;color:#777;margin-top:7px;font-size:12px;">
+      <small style="color:#777;">
         Cada sabor seleccionado agrega una caja completa.
       </small>
 
     </div>
   `;
 }
+
+/* MOSTRAR PRODUCTOS */
 
 function renderProducts() {
   if (!productsEl) return;
@@ -272,11 +279,14 @@ if (searchInput) {
   });
 }
 
+/* GUARDAR CARRITO */
+
 function saveCart() {
   localStorage.setItem("jys-cart", JSON.stringify(cart));
 }
 
-// AGREGAR PRODUCTOS Y VARIOS SABORES
+/* AGREGAR PRODUCTOS Y VARIOS SABORES */
+
 function addToCart(id) {
   const product = PRODUCTS.find(p => p.id === Number(id));
 
@@ -297,7 +307,6 @@ function addToCart(id) {
 
     selectedFlavors.forEach(flavor => {
       const key = cartKey(id, flavor);
-
       cart[key] = (cart[key] || 0) + 1;
     });
 
@@ -310,8 +319,8 @@ function addToCart(id) {
   } else {
 
     const key = cartKey(id, "");
-
     cart[key] = (cart[key] || 0) + 1;
+
   }
 
   saveCart();
@@ -321,7 +330,8 @@ function addToCart(id) {
 
 window.addToCart = addToCart;
 
-// BOTONES DEL CARRITO: +, - Y PAPELERA
+/* BOTONES DEL CARRITO */
+
 if (cartItemsEl) {
 
   cartItemsEl.addEventListener("click", event => {
@@ -357,6 +367,8 @@ if (cartItemsEl) {
   });
 
 }
+
+/* PANEL DE PAGO */
 
 function createPaymentPanel() {
   if (
@@ -469,13 +481,10 @@ function renderPaymentPanel() {
       </p>
 
       <div style="padding:12px;background:#fff;border-radius:8px;margin-top:8px">
-
         <strong>Total del pedido:</strong>
-
         <div style="font-size:23px;font-weight:700;color:#087e8b">
           ${money(total)}
         </div>
-
       </div>
 
       <p style="font-size:13px;margin-top:10px">
@@ -517,7 +526,8 @@ if (paymentMethodEl) {
   paymentMethodEl.addEventListener("change", renderPaymentPanel);
 }
 
-// MOSTRAR CARRITO
+/* MOSTRAR CARRITO */
+
 function renderCart() {
   if (!cartItemsEl) return;
 
@@ -539,7 +549,6 @@ function renderCart() {
       if (!product) return "";
 
       const subtotal = product.price * qty;
-
       const encodedKey = encodeURIComponent(key);
 
       return `
@@ -631,7 +640,8 @@ function renderCart() {
   renderPaymentPanel();
 }
 
-// VACIAR CARRITO AUTOMÁTICAMENTE
+/* VACIAR CARRITO DESPUÉS DEL PEDIDO */
+
 function clearCartAfterOrder() {
   cart = {};
 
@@ -655,7 +665,8 @@ if (closeCartBtn) {
   closeCartBtn.onclick = closeCartModal;
 }
 
-// PEDIDO POR WHATSAPP
+/* PEDIDO POR WHATSAPP */
+
 if (whatsappBtn) {
 
   whatsappBtn.onclick = () => {
@@ -762,7 +773,8 @@ if (whatsappBtn) {
 
 }
 
-// INICIALIZACIÓN
+/* INICIALIZACIÓN */
+
 createPaymentPanel();
 
 if (typeof PRODUCTS === "undefined" || !Array.isArray(PRODUCTS)) {
@@ -796,4 +808,4 @@ if (typeof PRODUCTS === "undefined" || !Array.isArray(PRODUCTS)) {
   renderProducts();
   renderCart();
 
-      }
+}
